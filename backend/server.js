@@ -17,20 +17,22 @@ const schoolRoutes = require('./routes/school');
 const app = express();
 
 const allowedOrigins = [
-  process.env.FRONTEND_URL,
+  'http://localhost:5173',
   'https://college-baptiste-gacuba-ii.vercel.app',
-  'http://localhost:5173'
-].filter(Boolean);
+  'https://college-baptiste-gacuba-dy5jezova-g-b-d.vercel.app'
+];
 
 app.use(cors({
   origin: function (origin, callback) {
     if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
-
-    console.log('Blocked by CORS:', origin);
     return callback(new Error('Not allowed by CORS'));
-  }
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true,
+  optionsSuccessStatus: 204
 }));
 
 app.use(express.json());
@@ -52,10 +54,20 @@ app.get('/', (req, res) => {
   });
 });
 
+// Error handler
+app.use((err, req, res, next) => {
+  console.error('Server error:', err.message);
+  res.status(500).json({
+    message: 'Server error',
+    error: err.message
+  });
+});
+
 // Start server
 async function startServer() {
   try {
     await connectDatabase();
+
     console.log('MongoDB connected successfully!');
 
     const PORT = process.env.PORT || 5000;
