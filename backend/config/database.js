@@ -27,8 +27,6 @@ async function connectDatabase() {
     await nextClient.connect();
     const nextDatabase = nextClient.db(databaseName);
     await Promise.all([
-      nextDatabase.collection('users').createIndex({ email: 1 }, { unique: true }),
-      nextDatabase.collection('admissions').createIndex({ application_date: -1 }),
       nextDatabase.collection('contact_messages').createIndex({ created_at: -1 }),
       nextDatabase.collection('page_visits').createIndex({ visited_at: -1 }),
       nextDatabase.collection('page_visits').createIndex({ session_id: 1, visited_at: -1 }),

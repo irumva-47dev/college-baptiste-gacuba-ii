@@ -46,12 +46,6 @@
   </li>
 
   <li>
-    <router-link to="/admissions" @click="closeMenu">
-      {{ content.admissions }}
-    </router-link>
-  </li>
-
-  <li>
     <router-link to="/gallery" @click="closeMenu">
       {{ content.gallery }}
     </router-link>
@@ -63,14 +57,7 @@
     </router-link>
   </li>
 
-  <li><router-link to="/portal" @click="closeMenu">{{ content.portal }}</router-link></li>
   <li><router-link to="/announcements" @click="closeMenu">{{ content.announcements }}</router-link></li>
-
-  <li>
-    <router-link to="/admin" @click="closeMenu">
-      {{ content.admin }}
-    </router-link>
-  </li>
 </ul>
 
 
@@ -93,14 +80,6 @@
   </button>
 </div>
 
-
-      <router-link to="/login" class="login-btn" @click="closeMenu">
-        {{ content.login }}
-      </router-link>
-
-      <router-link to="/register" class="register-btn" @click="closeMenu">
-        {{ content.register }}
-      </router-link>
     </div>
   </nav>
 </template>
@@ -123,14 +102,9 @@ const translations = {
     home: 'Home',
     about: 'About',
     academics: 'Academics',
-    admissions: 'Apply',
     contact: 'Contact',
     gallery: 'Gallery',
-    admin: 'Admin',
-    portal: 'Portal',
-    announcements: 'Announcements',
-    login: 'Login',
-    register: 'Register'
+    announcements: 'Announcements'
   },
 
   rw: {
@@ -140,14 +114,9 @@ const translations = {
     home: 'Ahabanza',
     about: 'Ibitwerekeye',
     academics: 'Amasomo',
-    admissions: 'Saba Kwiga',
     contact: 'Twandikire',
     gallery: 'Amafoto',
-    admin: 'Ubuyobozi',
-    portal: 'Urubuga rw’abanyeshuri',
-    announcements: 'Amatangazo',
-    login: 'Injira',
-    register: 'Iyandikishe'
+    announcements: 'Amatangazo'
   }
 }
 
@@ -257,29 +226,6 @@ function closeMenu() {
   color: var(--school-navy);
 }
 
-.login-btn,
-.register-btn {
-  text-decoration: none;
-  padding: 9px 15px;
-  border-radius: 5px;
-  color: white;
-  font-size: 14px;
-}
-
-.login-btn {
-  border: 1px solid rgba(255, 255, 255, 0.7);
-}
-
-.register-btn {
-  background: var(--school-gold);
-  color: var(--school-navy);
-}
-
-.login-btn:hover,
-.register-btn:hover {
-  opacity: 0.8;
-}
-
 /* MOBILE MENU BUTTON */
 .menu-toggle {
   display: none;
@@ -330,9 +276,5 @@ function closeMenu() {
     align-self: flex-start;
   }
 
-  .login-btn,
-  .register-btn {
-    text-align: center;
-  }
 }
 </style>

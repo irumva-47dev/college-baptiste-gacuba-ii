@@ -54,9 +54,6 @@ const reasons = computed(() => [
         <p class="lead">{{ content.description }}</p>
 
         <div class="hero-actions">
-          <router-link to="/admissions" class="btn btn-gold">
-            {{ content.applyBtn }}
-          </router-link>
           <router-link to="/services" class="btn btn-ghost">
             {{ content.explore }}
           </router-link>
@@ -167,9 +164,6 @@ const reasons = computed(() => [
         <h2>{{ content.ctaTitle }}</h2>
         <p>{{ content.ctaText }}</p>
         <div class="hero-actions">
-          <router-link to="/admissions" class="btn btn-gold">
-            {{ content.applyBtn }}
-          </router-link>
           <router-link to="/contact" class="btn btn-ghost">
             {{ content.contactBtn }}
           </router-link>

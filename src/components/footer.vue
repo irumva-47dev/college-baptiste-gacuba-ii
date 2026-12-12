@@ -38,10 +38,6 @@
           </li>
 
           <li>
-            <router-link to="/admissions">{{ content.admissions }}</router-link>
-          </li>
-
-          <li>
             <router-link to="/contact">{{ content.contact }}</router-link>
           </li>
         </ul>
@@ -119,7 +115,6 @@ const translations = {
     home: 'Home',
     about: 'About Us',
     academics: 'Academics',
-    admissions: 'Admissions',
     contact: 'Contact',
     programs: 'Academic Programs',
     olevel: 'O-Level',
@@ -144,7 +139,6 @@ const translations = {
     home: 'Ahabanza',
     about: 'Ibitwerekeye',
     academics: 'Amasomo',
-    admissions: 'Kwiyandikisha',
     contact: 'Twandikire',
     programs: 'Amasomo Atangwa',
     olevel: 'Amashuri yisumbuye (O-Level)',

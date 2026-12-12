@@ -5,11 +5,7 @@ const express = require('express');
 const cors = require('cors');
 const { connectDatabase } = require('./config/database');
 
-const loginRoutes = require('./routes/login');
-const registerRoutes = require('./routes/register');
 const contactRoutes = require('./routes/contact');
-const admissionsRoutes = require('./routes/admissions');
-const adminRoutes = require('./routes/admin');
 const contentRoutes = require('./routes/content');
 const analyticsRoutes = require('./routes/analytics');
 const schoolRoutes = require('./routes/school');
@@ -30,7 +26,7 @@ app.use(cors({
     return callback(new Error('Not allowed by CORS'));
   },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type'],
   credentials: true,
   optionsSuccessStatus: 204
 }));
@@ -38,14 +34,10 @@ app.use(cors({
 app.use(express.json());
 
 // API Routes
-app.use('/api/login', loginRoutes);
-app.use('/api/register', registerRoutes);
 app.use('/api/contact', contactRoutes);
-app.use('/api/admissions', admissionsRoutes);
 app.use('/api/content', contentRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/school-data', schoolRoutes);
-app.use('/api/admin', adminRoutes);
 
 // Test API
 app.get('/', (req, res) => {
